@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Open Lo-fi: a free all-in-one lo-fi plugin</title>
+  <meta name="description" content="A free, open-source all-in-one lo-fi plugin: tape wow and flutter, vinyl crackle, hiss and hum, bit and sample-rate reduction, tape saturation, a radio-band filter and a small dark room, with one Lo-fi knob, in VST3 and CLAP formats for Windows, macOS and Linux, and as an Audio Unit on macOS.">
+  <meta property="og:title" content="Open Lo-fi">
+  <meta property="og:description" content="A free, open-source all-in-one lo-fi plugin: tape wow and flutter, vinyl crackle, hiss and hum, bit and sample-rate reduction, tape saturation, a radio-band filter and a small dark room, with one Lo-fi knob, in VST3 and CLAP formats for Windows, macOS and Linux, and as an Audio Unit on macOS.">
+  <meta property="og:image" content="screenshots/plugin.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="wrap top">
+    <a class="brand" href="./"><span class="brand-mark" aria-hidden="true"></span>Open Lo-fi</a>
+    <nav>
+      <a class="hub" href="https://hamelatoire-plugins.github.io/">&larr; All plugins</a>
+      <a href="#features">Features</a>
+      <a href="#download">Download</a>
+      <a href="https://github.com/hamelatoire-plugins/open-lofi">GitHub</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="wrap hero">
+      <div>
+        <h1>Open Lo-fi</h1>
+        <p class="lede">A free lo-fi plugin for your DAW. Warp it like an old cassette,
+          dust it like a worn record, squeeze it through an old radio or crunch it like an early
+          sampler: six character modules in one, and one knob to wear it all in.</p>
+        <ul class="tags">
+          <li>VST3</li>
+          <li>CLAP</li>
+          <li>Audio Unit</li>
+          <li>Windows</li>
+          <li>macOS</li>
+          <li>Linux</li>
+          <li>Free and open source (GPL)</li>
+        </ul>
+        <div class="actions">
+          <a class="button primary" href="#download">Download</a>
+          <a class="button" href="https://github.com/hamelatoire-plugins/open-lofi">Source on GitHub</a>
+        </div>
+      </div>
+      <figure class="shot">
+        <img src="screenshots/plugin.png" width="1564" height="947"
+             alt="Open Lo-fi: six module panels (Wobble, Saturate, Degrade, Noise, Tone and Space), each with an on/off light, an amount knob, its own knobs and a small display, and a Global column with the Lo-fi macro, mix, output and meters">
+        <figcaption>Six modules, each with its own switch and amount, and the Lo-fi macro</figcaption>
+      </figure>
+    </div>
+
+    <section id="features">
+      <div class="wrap">
+        <h2>What it does</h2>
+        <p class="sub">Every way a sound used to get worn, in one plugin.</p>
+        <div class="grid">
+          <div class="card">
+            <h3>Wobble</h3>
+            <p>Tape wow, flutter and a random drift bend the pitch, with a stereo knob to let each side wander its own way.</p>
+          </div>
+          <div class="card">
+            <h3>Noise</h3>
+            <p>Vinyl crackle and pops, tape hiss and 50 or 60&nbsp;Hz hum. Follow makes the noise ride the music and stop in the gaps.</p>
+          </div>
+          <div class="card">
+            <h3>Degrade</h3>
+            <p>A lower sample rate that aliases on purpose, and a bit depth down to 2 bits, for an early sampler&rsquo;s grit.</p>
+          </div>
+          <div class="card">
+            <h3>Saturate</h3>
+            <p>Soft tape saturation with up to 24&nbsp;dB of drive, kept at about the same level, and oversampled so it stays clean.</p>
+          </div>
+          <div class="card">
+            <h3>Tone</h3>
+            <p>Steep low and high cuts from full range down to a telephone or AM-radio band, and a tilt to darken or brighten.</p>
+          </div>
+          <div class="card">
+            <h3>Space</h3>
+            <p>A short, dark room added on top, with decay and tone, to put the sound somewhere small.</p>
+          </div>
+          <div class="card">
+            <h3>One Lo-fi knob</h3>
+            <p>Scales every module at once, from clean to fully worn, while each module&rsquo;s own knobs set the character.</p>
+          </div>
+          <div class="card">
+            <h3>Five presets</h3>
+            <p>Cassette, Vinyl, Old Radio, Dusty Sampler and Broken Tape, as starting points that leave your mix and level alone.</p>
+          </div>
+          <div class="card">
+            <h3>Free, for good</h3>
+            <p>Licensed GPL-3.0-or-later. Read it, build it, change it.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="formats">
+      <div class="wrap">
+        <h2>Formats</h2>
+        <p class="sub">All three formats run the same plugin.</p>
+        <div class="grid">
+          <div class="card">
+            <h3>VST3</h3>
+            <p>For most DAWs: Ableton Live, Cubase, Studio One, Reaper, FL Studio, Bitwig and more.</p>
+          </div>
+          <div class="card">
+            <h3>CLAP</h3>
+            <p>For DAWs with CLAP support, such as Bitwig, Reaper and Studio One.</p>
+          </div>
+          <div class="card">
+            <h3>Audio Unit</h3>
+            <p>For Logic Pro and GarageBand on macOS, which only load Audio Units.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="download">
+      <div class="wrap">
+        <h2>Download</h2>
+        <p class="sub">Every download comes from the
+          <a href="https://github.com/hamelatoire-plugins/open-lofi/releases/latest">latest release on GitHub</a>.</p>
+
+        <!--
+          Each link with data-asset points at releases/latest/download/<asset>, so it works with
+          no script. download.js checks the latest release: if there isn't one, the links fall
+          back to the releases page; if there is, links to files it doesn't have are hidden, and
+          links with data-asset-pattern (file names that carry the version) are filled in.
+          A link with data-fallback stays, pointing at the latest release page, when the file
+          isn't found.
+        -->
+        <div class="grid">
+          <div class="card platform">
+            <h3>Windows <small>64-bit</small></h3>
+            <ul class="files">
+              <li>
+                <a data-asset-pattern="-windows-setup\.exe$" data-fallback
+                   href="https://github.com/hamelatoire-plugins/open-lofi/releases/latest">
+                  <strong>Installer</strong><span>Installs the VST3 and CLAP plugins</span></a>
+              </li>
+              <li>
+                <a data-asset="open-lofi-plugins-windows.zip"
+                   href="https://github.com/hamelatoire-plugins/open-lofi/releases/latest/download/open-lofi-plugins-windows.zip">
+                  <strong>VST3 and CLAP</strong><span>open-lofi-plugins-windows.zip</span></a>
+              </li>
+            </ul>
+          </div>
+          <div class="card platform">
+            <h3>macOS <small>Apple Silicon and Intel</small></h3>
+            <ul class="files">
+              <li>
+                <a data-asset="open-lofi-plugins-macos-universal.zip"
+                   href="https://github.com/hamelatoire-plugins/open-lofi/releases/latest/download/open-lofi-plugins-macos-universal.zip">
+                  <strong>VST3, CLAP and Audio Unit</strong><span>open-lofi-plugins-macos-universal.zip</span></a>
+              </li>
+            </ul>
+          </div>
+          <div class="card platform">
+            <h3>Linux <small>x86-64</small></h3>
+            <ul class="files">
+              <li>
+                <a data-asset="open-lofi-plugins-linux.zip"
+                   href="https://github.com/hamelatoire-plugins/open-lofi/releases/latest/download/open-lofi-plugins-linux.zip">
+                  <strong>VST3 and CLAP</strong><span>open-lofi-plugins-linux.zip</span></a>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <p class="release-note" id="release-note">Can't find your file? See
+          <a href="https://github.com/hamelatoire-plugins/open-lofi/releases">all releases</a>.</p>
+
+        <div class="install">
+          <h3>Installing the plugins</h3>
+          <p>On Windows, the installer puts the plugins in the right folders for you. Otherwise,
+            unzip and copy the <code>.vst3</code> and <code>.clap</code> bundles into your plugin
+            folders, then rescan plugins in your DAW. On macOS, the Audio Unit
+            (<code>.component</code>) goes in <code>~/Library/Audio/Plug-Ins/Components</code>.</p>
+          <table>
+            <thead>
+              <tr><th>System</th><th>VST3</th><th>CLAP</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Windows</td><td><code>C:\Program Files\Common Files\VST3</code></td><td><code>C:\Program Files\Common Files\CLAP</code></td></tr>
+              <tr><td>macOS</td><td><code>~/Library/Audio/Plug-Ins/VST3</code></td><td><code>~/Library/Audio/Plug-Ins/CLAP</code></td></tr>
+              <tr><td>Linux</td><td><code>~/.vst3</code></td><td><code>~/.clap</code></td></tr>
+            </tbody>
+          </table>
+          <p>The macOS builds aren't signed, so macOS blocks them at first. After copying them,
+            clear the quarantine flag with <code>xattr -dr com.apple.quarantine</code> on each
+            bundle.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      Open Lo-fi is free software under the
+      <a href="https://github.com/hamelatoire-plugins/open-lofi/blob/main/COPYING">GPL-3.0-or-later</a>.
+      Source, issues and build instructions are on
+      <a href="https://github.com/hamelatoire-plugins/open-lofi">GitHub</a>.
+      It's one of the free <a href="https://hamelatoire-plugins.github.io/">Hamelatoire audio plugins</a>.
+      VST is a trademark of Steinberg Media Technologies GmbH.
+    </div>
+  </footer>
+
+  <script src="download.js" defer></script>
+</body>
+</html>
