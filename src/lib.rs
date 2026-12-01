@@ -1,11 +1,12 @@
 use nice_plug::prelude::*;
 use nice_plug_egui::EguiEditorState;
 use std::sync::atomic::{AtomicUsize, Ordering};
-use std::sync::Arc;
+use std::sync::{Arc, RwLock};
 
 pub mod dsp;
 mod editor;
 pub mod presets;
+pub mod user_presets;
 
 use dsp::degrade::{DegradeSettings, MAX_BITS, MAX_RATE_HZ, MIN_BITS, MIN_RATE_HZ};
 use dsp::engine::{Engine, Settings, MAX_CHANNELS};
@@ -192,6 +193,11 @@ pub struct LofiParams {
     pub output: FloatParam,
     #[id = "oversampling"]
     pub oversampling: EnumParam<OversamplingParam>,
+
+    /// The user preset last loaded or saved, so the menu still shows it after the editor or
+    /// the project is reopened (ADR 0016).
+    #[persist = "user-preset"]
+    pub user_preset: Arc<RwLock<String>>,
 }
 
 pub fn hz_to_string(v: f32) -> String {
@@ -284,6 +290,7 @@ impl Default for LofiParams {
             mix: percent("Mix", 1.0),
             output: db("Output", 0.0, -24.0, 12.0),
             oversampling: EnumParam::new("Oversampling", OversamplingParam::X2),
+            user_preset: Arc::new(RwLock::new(String::new())),
         }
     }
 }
