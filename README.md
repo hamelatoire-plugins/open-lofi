@@ -27,6 +27,13 @@ each with its own switch and amount, and one Lo-fi knob that turns them all up t
 - **Factory presets**: Cassette, Vinyl, Old Radio, Dusty Sampler and Broken Tape. They set the
   modules and leave the Lo-fi, mix, output and oversampling where they are. The menu shows a
   preset's name until a knob moves.
+- **User presets**: **Save** the current settings under a name, pick them from the same menu
+  under the factory presets, and **Delete** them. Each is a JSON file you can back up or
+  share, in `Documents\Hamelatoire\Open Lo-fi\Presets` on Windows,
+  `~/Documents/Hamelatoire/Open Lo-fi/Presets` on Linux and
+  `~/Library/Audio/Presets/Hamelatoire/Open Lo-fi/Presets` on macOS; **Folder** opens it. The
+  menu remembers the preset with the project. See
+  [ADR 0016](docs/adr/0016-user-presets.md).
 - Small displays for where the wobble has each channel's pitch, the saturation curve, the
   degraded waveform, the tone band and the room's decay, and **input and output meters**.
 - Mono or stereo. Drag the corner to resize the window. Drag a knob up or down to turn it,
@@ -153,7 +160,9 @@ that Degrade at full amount quantizes to exactly the knob's bit depth and holds 
 rate; the Butterworth cuts' slopes, the telephone band and the tilt; that the room's tail
 decays; that nothing produces NaNs or denormals at extreme settings, from NaN and infinite
 input, or through any preset; that the parameters' state round-trips; that every preset names
-real parameters in range and is recognised once applied; and that processing never allocates.
+real parameters in range and is recognised once applied; that user presets round-trip through
+their files, survive unknown and missing parameters, skip bad files and get safe file names;
+and that processing never allocates.
 
 ## Releases
 

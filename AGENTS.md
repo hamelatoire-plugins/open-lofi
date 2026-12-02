@@ -5,7 +5,7 @@ An all-in-one lo-fi effect plugin (VST3 and CLAP, plus an Audio Unit on macOS) i
 ## Commands
 
 ```sh
-cargo test --lib                              # module, chain, parameter and preset tests
+cargo test --lib                              # module, chain, parameter, preset and user-preset tests
 cargo xtask bundle lofi --release             # target/bundled/OpenLofi.vst3 and .clap
 cargo run --release --bin lofi-standalone -- --input-device ""
 ```
@@ -18,7 +18,7 @@ Check changes to the editor in a host or the standalone, since the tests only co
   - `engine.rs`: the chain, the module fades, the dry delay and the latency (ADR 0003).
   - `wobble.rs` (ADR 0005), `saturate.rs` (ADR 0008), `degrade.rs` (ADR 0007), `noise.rs` (ADR 0006), `tone.rs` and `space.rs` (ADR 0009): one module each.
   - `delay.rs` (Open Chorus's Hermite delay line, plus a whole-sample delay), `oversampling.rs` (Open Saturator's), `quantize.rs` (Open Bitcrusher's), `filters.rs` (state-variable cuts and the tilt).
-- `src/lib.rs`: parameters, the macro scaling (ADR 0004), the latency report and what the editor reads. `src/presets.rs`: the factory presets (ADR 0010). `src/editor.rs`: the window. `src/tests.rs`: tests across the whole chain and the parameters.
+- `src/lib.rs`: parameters, the macro scaling (ADR 0004), the latency report and what the editor reads. `src/presets.rs`: the factory presets (ADR 0010). `src/user_presets.rs`: user presets, saved as JSON files (ADR 0016); it's shared by every Hamelatoire plugin, so keep it free of anything specific to Open Lo-fi. `src/editor.rs`: the window. `src/tests.rs`: tests across the whole chain and the parameters.
 
 ## Rules the code depends on
 
@@ -27,8 +27,19 @@ Check changes to the editor in a host or the standalone, since the tests only co
 - **The latency only changes with the oversampling:** it's the wobble's centre plus the oversampler's round trip (ADR 0003). Report any change through `set_latency_samples`.
 - **No NaNs or denormals out:** non-finite input is treated as silence and filter, delay and room states are flushed (`no_nans_or_denormals_even_at_the_extremes`, `non_finite_input_is_treated_as_silence`).
 - **Saved identities are permanent:** hosts save the parameter `#[id]`s, the enum variant `#[id]`s, `CLAP_ID`, `VST3_CLASS_ID`, the AU's manufacturer and subtype codes in `au/CMakeLists.txt` (ADR 0014), the installer's `AppId` (ADR 0013) and the macOS package identifiers (ADR 0015). Renaming one breaks every saved session or install, so add new ones beside the old ones. Presets refer to parameters by ID too.
+- **User presets stay off the audio thread:** all preset file access is in the editor (ADR 0016). Loading goes through `GuiContext` and leaves `presets::KEPT` alone, like the factory presets.
 - **Generic names only:** module, preset and parameter names describe the sound (Cassette, Old Radio), never a product or brand.
 - **GPL-3.0-or-later:** the project's licence (ADR 0002). A new dependency needs a GPL-compatible licence.
+
+## Adding user presets to another plugin
+
+`src/user_presets.rs` is copied unchanged into every plugin (ADR 0016):
+
+1. Copy the file and add `pub mod user_presets;` to `lib.rs`.
+2. Add `serde = { version = "1", features = ["derive"] }`, `serde_json = "1"` and `dirs = "6"` to `Cargo.toml`.
+3. Add `#[persist = "user-preset"] pub user_preset: Arc<RwLock<String>>` to the params (default empty).
+4. In the editor: keep `PresetMenu::new(Plugin::NAME, CLAP_ID, &KEPT, params.user_preset.clone())`, call `refresh()` in `build`, and replace the preset `ComboBox` with `presets.ui(ui, params, gui, &factory, current_factory)`, applying the factory preset whose index it returns (see `top_bar` in `src/editor.rs`).
+5. Add the ADR, the README's User presets bullet and this checklist, then `cargo test` and `cargo clippy`.
 
 ## Pull requests
 

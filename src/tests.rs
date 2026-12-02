@@ -316,6 +316,7 @@ fn state_round_trips() {
     set_plain(&params.tilt, -3.5);
     set_plain(&params.oversampling, OversamplingParam::X4);
     set_plain(&params.lofi, 0.7);
+    *params.user_preset.write().unwrap() = "My Tape".to_owned();
     let saved = save(&params);
 
     let loaded = LofiParams::default();
@@ -327,6 +328,7 @@ fn state_round_trips() {
     assert!((loaded.rate.value() - 11_025.0).abs() < 0.5);
     assert!((loaded.bits.value() - 6.5).abs() < 1e-4);
     assert!(loaded.follow.value() && loaded.degrade_on.value());
+    assert_eq!(*loaded.user_preset.read().unwrap(), "My Tape");
 }
 
 #[test]
