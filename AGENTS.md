@@ -19,6 +19,7 @@ Check changes to the editor in a host or the standalone, since the tests only co
   - `wobble.rs` (ADR 0005), `saturate.rs` (ADR 0008), `degrade.rs` (ADR 0007), `noise.rs` (ADR 0006), `tone.rs` and `space.rs` (ADR 0009): one module each.
   - `delay.rs` (Open Chorus's Hermite delay line, plus a whole-sample delay), `oversampling.rs` (Open Saturator's), `quantize.rs` (Open Bitcrusher's), `filters.rs` (state-variable cuts and the tilt).
 - `src/lib.rs`: parameters, the macro scaling (ADR 0004), the latency report and what the editor reads. `src/presets.rs`: the factory presets (ADR 0010). `src/user_presets.rs`: user presets, saved as JSON files (ADR 0016); it's shared by every Hamelatoire plugin, so keep it free of anything specific to Open Lo-fi. `src/editor.rs`: the window. `src/tests.rs`: tests across the whole chain and the parameters.
+- `installer/`: the Windows wizard (`windows/`, ADR 0013), the macOS package (`macos/`, ADR 0015) and the Linux packages (`linux/build.sh`: .deb, .rpm and Arch, system-wide, ADR 0017).
 
 ## Rules the code depends on
 
@@ -26,7 +27,7 @@ Check changes to the editor in a host or the standalone, since the tests only co
 - **Off and zero are bit-transparent:** a module that's off or at zero amount is skipped, and the dry signal and Saturate's bypass are delayed by exactly the reported latency, so the chain is then a pure delay (`every_module_off_is_a_pure_delay` and the tests beside it). Don't add processing outside a module's fade.
 - **The latency only changes with the oversampling:** it's the wobble's centre plus the oversampler's round trip (ADR 0003). Report any change through `set_latency_samples`.
 - **No NaNs or denormals out:** non-finite input is treated as silence and filter, delay and room states are flushed (`no_nans_or_denormals_even_at_the_extremes`, `non_finite_input_is_treated_as_silence`).
-- **Saved identities are permanent:** hosts save the parameter `#[id]`s, the enum variant `#[id]`s, `CLAP_ID`, `VST3_CLASS_ID`, the AU's manufacturer and subtype codes in `au/CMakeLists.txt` (ADR 0014), the installer's `AppId` (ADR 0013) and the macOS package identifiers (ADR 0015). Renaming one breaks every saved session or install, so add new ones beside the old ones. Presets refer to parameters by ID too.
+- **Saved identities are permanent:** hosts save the parameter `#[id]`s, the enum variant `#[id]`s, `CLAP_ID`, `VST3_CLASS_ID`, the AU's manufacturer and subtype codes in `au/CMakeLists.txt` (ADR 0014), the installer's `AppId` (ADR 0013), the macOS package identifiers (ADR 0015) and the Linux package names (ADR 0017). Renaming one breaks every saved session or install, so add new ones beside the old ones. Presets refer to parameters by ID too.
 - **User presets stay off the audio thread:** all preset file access is in the editor (ADR 0016). Loading goes through `GuiContext` and leaves `presets::KEPT` alone, like the factory presets.
 - **Generic names only:** module, preset and parameter names describe the sound (Cassette, Old Radio), never a product or brand.
 - **GPL-3.0-or-later:** the project's licence (ADR 0002). A new dependency needs a GPL-compatible licence.
