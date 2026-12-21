@@ -24,7 +24,7 @@ jobs:
   # the next patch version.
   version:
     name: Version
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux-orbstack]
     permissions:
       contents: read
       pull-requests: read
@@ -97,7 +97,7 @@ jobs:
       matrix:
         include:
           - { name: windows, os: windows-latest }
-          - { name: linux, os: ubuntu-22.04 }
+          - { name: linux, os: [self-hosted, linux-orbstack] }
           # Built for both Apple Silicon and Intel, then joined into one universal bundle.
           # Runs on the org's self-hosted Mac (label macos-native), which needs Xcode installed.
           - { name: macos-universal, os: [self-hosted, macos-native] }
@@ -252,7 +252,7 @@ jobs:
     name: Linux package (.deb)
     if: needs.version.outputs.build == 'true'
     needs: [version, build]
-    runs-on: ubuntu-22.04
+    runs-on: [self-hosted, linux-orbstack]
     steps:
       - uses: actions/checkout@v7
       - uses: actions/download-artifact@v8
@@ -282,7 +282,7 @@ jobs:
     name: Linux package (.rpm)
     if: needs.version.outputs.build == 'true'
     needs: [version, build]
-    runs-on: ubuntu-22.04
+    runs-on: [self-hosted, linux-orbstack]
     container: fedora:latest
     steps:
       - uses: actions/checkout@v7
@@ -311,11 +311,18 @@ jobs:
           path: target/installer/*.rpm
           if-no-files-found: error
 
+      # The container runs as root, so it leaves root's files in the workspace. The VM keeps
+      # its workspace between jobs, so give them back to the runner's user or its next checkout
+      # can't clean them up.
+      - name: Give the workspace back to the runner
+        if: always()
+        run: chown -R --reference="$GITHUB_WORKSPACE/.." "$GITHUB_WORKSPACE"
+
   packages-arch:
     name: Linux package (Arch)
     if: needs.version.outputs.build == 'true'
     needs: [version, build]
-    runs-on: ubuntu-22.04
+    runs-on: [self-hosted, linux-orbstack]
     container: archlinux:latest
     steps:
       - uses: actions/checkout@v7
@@ -347,11 +354,18 @@ jobs:
           path: target/installer/*.pkg.tar.zst
           if-no-files-found: error
 
+      # The container runs as root, so it leaves root's files in the workspace. The VM keeps
+      # its workspace between jobs, so give them back to the runner's user or its next checkout
+      # can't clean them up.
+      - name: Give the workspace back to the runner
+        if: always()
+        run: chown -R --reference="$GITHUB_WORKSPACE/.." "$GITHUB_WORKSPACE"
+
   release:
     name: Release
     if: needs.version.outputs.release == 'true'
     needs: [version, build, packages-deb, packages-rpm, packages-arch]
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux-orbstack]
     permissions:
       contents: write
     steps:
