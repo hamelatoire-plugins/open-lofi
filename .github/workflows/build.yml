@@ -99,7 +99,10 @@ jobs:
       max-parallel: 1
       matrix:
         include:
-          - { name: windows, os: windows-latest }
+          # Runs on a self-hosted Windows PC (label windows-native), as this private repository would
+          # use up the org's Actions minutes on windows-latest. It needs the Visual Studio C++ tools,
+          # Python and Inno Setup installed.
+          - { name: windows, os: [self-hosted, windows-native] }
           - { name: linux, os: [self-hosted, linux-orbstack] }
           # Built for both Apple Silicon and Intel, then joined into one universal bundle.
           # Runs on the org's self-hosted Mac (label macos-native), which needs Xcode installed.
@@ -236,10 +239,8 @@ jobs:
 
       - name: Build the Windows installer
         if: needs.version.outputs.build == 'true' && runner.os == 'Windows'
-        shell: pwsh
-        run: |
-          choco install innosetup -y --no-progress
-          ./installer/windows/build.ps1
+        # Windows PowerShell, since the runner has no pwsh or Chocolatey: Inno Setup is already installed.
+        run: powershell -NoProfile -ExecutionPolicy Bypass -File installer/windows/build.ps1
 
       - uses: actions/upload-artifact@v7
         if: needs.version.outputs.build == 'true' && runner.os == 'Windows'
